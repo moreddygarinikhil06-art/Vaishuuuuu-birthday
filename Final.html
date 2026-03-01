@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vaishuuu Ultimate Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+input{
+    padding:12px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+    margin-top:15px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff2e88;
+    color:white;
+    cursor:pointer;
+}
+
+/* BANNER */
+#banner{
+    font-size:28px;
+    color:#ff66b2;
+    margin-top:20px;
+    animation:bannerGlow 2s infinite alternate;
+}
+@keyframes bannerGlow{
+    0%{text-shadow:0 0 5px #ff66b2;}
+    100%{text-shadow:0 0 25px #ff66b2;}
+}
+
+/* INTRO MESSAGE */
+#introMessage{
+    font-size:20px;
+    max-width:90%;
+    margin:50px auto;
+    text-align:center;
+    line-height:1.5;
+    color:#ffccff;
+    opacity:1;
+}
+
+/* MAIN SITE */
+#mainSite{
+    display:none;
+    min-height:100vh;
+    background: radial-gradient(circle at top,#1a001f,#000);
+    transition:0.5s;
+}
+
+/* Videos */
+.video-container{
+    width:92%;
+    margin:40px auto;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1.2s ease;
+}
+.video-container.show{
+    opacity:1;
+    transform:translateY(0);
+}
+iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:18px;
+    box-shadow:0 0 30px rgba(255,0,120,0.7);
+}
+
+/* Floating Love */
+.love{
+    position:fixed;
+    color:#ff66b2;
+    font-size:14px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Fireworks */
+.fire{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h2>🔒 Enter Secret Password For Vaishuuu 💖</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="unlock()">Unlock ❤️</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- INTRO PAGE -->
+<div id="introMessage" style="display:none;">
+    <div id="banner">🎉 Happy Birthday Vaishuuuu ❤️</div>
+    <br><br>
+    <span id="poeticText"></span>
+    <br><br>
+    <button id="surpriseBtn" style="display:none;" onclick="startSurprise()">Click for Surprise 💖</button>
+</div>
+
+<!-- MAIN SITE (VIDEOS) -->
+<div id="mainSite">
+    <div id="videosSection">
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1CQHfpddOL1q7qYetcGpHu1lDSfYseQ2s/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1R1yD-XBxSDQ-itHvGSmJBaBT6wmcbtZ2/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1SLemkNkRBXoN4xhwLwsH9r_76PQ86317/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1eGNXUTRCd7B4I4jGHGPn5Iqpj7ZM0p_d/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1lX4YEdq8gtLBBgmjdZFMOh9SxYGw-etn/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+        <div class="video-container"><iframe src="https://drive.google.com/file/d/1N24f4PCD1D734u4DVQLq02hD3z7uIGZm/preview?autoplay=1&mute=1" allow="autoplay"></iframe></div>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://drive.google.com/uc?export=download&id=13YA7VYRMPqM_0yhKo7uOCJX0zDd75swr" type="audio/mpeg">
+</audio>
+
+<script>
+const poeticMessage = "I was looking at the night sky and the stars let me in on a secret: they’re actually jealous of us. They said they hate losing their moon on dark nights, while I’m the luckiest star in the galaxy because my moon is always right here by my side.";
+
+function unlock(){
+    const pass="OnlyUrMoon";
+    const input=document.getElementById("password").value;
+    if(input.toLowerCase() === pass.toLowerCase()){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("introMessage").style.display="block";
+        typePoeticMessage();
+    }else{
+        document.getElementById("error").innerText="Wrong Password 💔";
+    }
+}
+
+// Letter by letter effect (slower)
+function typePoeticMessage(){
+    const span = document.getElementById("poeticText");
+    const btn = document.getElementById("surpriseBtn");
+    span.innerHTML = "";
+    let i=0;
+    const interval = setInterval(()=>{
+        if(i < poeticMessage.length){
+            span.innerHTML += poeticMessage[i];
+            i++;
+        }else{
+            clearInterval(interval);
+            btn.style.display="inline-block";
+        }
+    },70); // slower: 70ms per letter
+}
+
+// Start cinematic surprise
+function startSurprise(){
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.muted = false;
+    bgMusic.volume = 0.7;
+    bgMusic.play().catch(e=>console.log(e));
+
+    const intro = document.getElementById("introMessage");
+    intro.style.transition="1s";
+    intro.style.opacity=0;
+    setTimeout(()=>{
+        intro.style.display="none";
+        const main = document.getElementById("mainSite");
+        main.style.display="block";
+        fireworks();
+        startLove();
+        revealVideos();
+    },800);
+}
+
+// Floating love
+function startLove(){
+    setInterval(()=>{
+        const love=document.createElement("div");
+        love.className="love";
+        love.innerHTML="I Love You Vaishuuu 💖";
+        love.style.left=Math.random()*100+"vw";
+        love.style.animationDuration=(Math.random()*5+5)+"s";
+        document.body.appendChild(love);
+        setTimeout(()=>love.remove(),8000);
+    },700);
+}
+
+// Video reveal one by one
+function revealVideos(){
+    const videos=document.querySelectorAll(".video-container");
+    let i=0;
+    function show(){
+        if(i<videos.length){
+            videos[i].classList.add("show");
+            i++;
+            setTimeout(show,2500);
+        }
+    }
+    show();
+}
+
+// Fireworks
+function fireworks(){
+    for(let i=0;i<120;i++){
+        const fire=document.createElement("div");
+        fire.className="fire";
+        fire.style.background="hsl("+Math.random()*360+",100%,50%)";
+        fire.style.left=Math.random()*100+"vw";
+        fire.style.top=Math.random()*100+"vh";
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),2000);
+    }
+}
+</script>
+</body>
+</html>
